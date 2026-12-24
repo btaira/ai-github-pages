@@ -1,6 +1,6 @@
 # ai-github-pages
 
-Directory of Brent Taira's live GitHub Pages sites under
+Directory of live GitHub Pages sites under
 [github.com/btaira](https://github.com/btaira) — screenshot cards with
 Open / Repo / Copy links, grouped AI · Work/Compliance · Personal/Tools.
 
