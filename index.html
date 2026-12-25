@@ -104,27 +104,32 @@ if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}}
     display:flex; flex-direction:column;
   }
   .card[hidden]{ display:none; }
-  /* Hover: ONLY the page preview (.shot) pops out ~2x toward the viewer, like
-     the page opening up. Title/description/buttons below never move or scale.
-     JS toggles .popped on pointerenter/leave of the preview itself (no CSS
-     :hover transform, no mousemove handling), so the enlarged preview is
-     rock-stable while the cursor moves anywhere inside it: no origin
-     recomputation, no enter/leave flicker, no overshoot easing. */
+  /* Full-page preview: .shot holds the WHOLE uncropped screenshot
+     (800x416, both halves). Its negative bottom margin (-26% of card
+     width = half the image height) pulls the opaque .card-body up over
+     the image's bottom half, so at rest the text block looks like it is
+     hiding the lower half of the page. On hover ONLY the image pops out
+     ~2x above the text (z-index flips over .card-body), revealing both
+     halves; title/description/buttons never move or scale. JS toggles
+     .popped once on entry (no mousemove handling, origin locked), so the
+     enlarged image is rock-stable: no shake, no flicker. */
   .shot{
-    position:relative; height:132px; flex:none; overflow:hidden;
-    background:#10161f; border-bottom:1px solid var(--line);
-    border-radius:11px 11px 0 0;
+    position:relative; z-index:1; width:100%; aspect-ratio:800/416;
+    flex:none; overflow:hidden; margin-bottom:-26%;
+    background:#10161f;
+    border-radius:11px;
     transform-origin:var(--pop-x,50%) var(--pop-y,50%);
-    transition:transform .3s ease-out, box-shadow .3s ease-out, border-radius .3s ease-out;
+    transition:transform .3s ease-out, box-shadow .3s ease-out;
   }
   .shot::before{
     content:""; position:absolute; inset:0;
-    background-image:var(--shot); background-size:cover; background-position:top center;
+    background-image:var(--shot); background-size:100% 100%;
+    background-position:top center; background-repeat:no-repeat;
   }
   @media (hover:hover) and (pointer:fine){
     .card:has(.shot.popped){ z-index:50; }
     .shot.popped{
-      z-index:50; border-radius:12px;
+      z-index:3;
       transform:perspective(900px) rotateX(3deg) scale(2);
       box-shadow:0 42px 90px rgba(0,0,0,.5), 0 14px 34px rgba(0,0,0,.38);
     }
@@ -137,7 +142,11 @@ if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}}
   }
   @media (prefers-reduced-motion:reduce){
     .shot{ transition:none; }
-    .shot.popped{ transform:none; box-shadow:none; }
+    .shot.popped{ transform:none; box-shadow:0 14px 34px rgba(0,0,0,.38); }
+  }
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce){
+    /* No motion, but still reveal the full image above the text. */
+    .shot.popped{ z-index:3; }
   }
   .fresh{
     position:absolute; top:10px; right:10px; z-index:1;
@@ -148,7 +157,12 @@ if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}}
     -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
   }
   .fresh .dot{ width:8px; height:8px; border-radius:50%; flex:none; }
-  .card-body{ padding:14px 16px 16px; display:flex; flex-direction:column; gap:7px; flex:1; }
+  .card-body{
+    position:relative; z-index:2; background:var(--panel);
+    border-top:1px solid var(--line); border-radius:0 0 11px 11px;
+    box-shadow:0 -8px 16px rgba(0,0,0,.14);
+    padding:14px 16px 16px; display:flex; flex-direction:column; gap:7px; flex:1;
+  }
   .name{ font-weight:700; font-size:1.05rem; line-height:1.25; margin:0; overflow-wrap:anywhere; }
   .name a{ color:var(--ink); text-decoration:none; }
   .name a:hover{ color:var(--accent); text-decoration:underline; }
@@ -195,7 +209,7 @@ if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}}
   <header>
     <p class="kicker"><a href="https://github.com/btaira" target="_blank" rel="noopener">github.com/btaira</a> · GitHub Pages</p>
     <h1>18 published sites</h1>
-    <p class="sub">Live GitHub Pages sites under btaira, re-inventoried Dec&nbsp;24, 2026. Each card shows a screenshot of that site; hover a screenshot and the page pops out to about 2× size.</p>
+    <p class="sub">Live GitHub Pages sites under btaira, re-inventoried Dec&nbsp;24, 2026. Each card shows a screenshot of that site; hover a screenshot and the full page pops out to about 2× size.</p>
     <div class="stats">
       <div><b>18</b> <span>sites listed</span></div>
       <div><b>11</b> <span>AI</span></div>
