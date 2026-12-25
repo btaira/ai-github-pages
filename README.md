@@ -6,8 +6,8 @@ Open / Repo / Copy links, grouped AI · Work/Compliance · Personal/Tools.
 
 - Live site: https://btaira.github.io/ai-github-pages/
 - Muse artifact (same directory): slug `github-pages-links`
-- Re-inventoried 2026-12-24: 28 repos probed, 19 Pages live at inventory; 18 listed (this directory added as its own card;
-  Bio-Physics-Electrical-Safety added Dec 24 after its course page was restored).
+- Re-inventoried 2026-12-25: 30 repos probed, 19 Pages live and listed (ai-accelerator-atlas added Dec 25;
+  this directory is listed as its own card). Health Dec 25: 19 live, 0 unverified, 0 down.
 
 `index.html` is a self-contained static export (screenshots embedded).
 Maintained by Phoenix (Muse) at Brent's direction.
