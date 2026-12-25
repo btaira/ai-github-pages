@@ -114,6 +114,9 @@ if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}}
      .popped once on entry (no mousemove handling, origin locked), so the
      enlarged image is rock-stable: no shake, no flicker. */
   .shot{
+    display:block; cursor:pointer; text-decoration:none;
+    -webkit-touch-callout:none; -webkit-user-select:none; user-select:none;
+    touch-action:manipulation;
     position:relative; z-index:1; width:100%; aspect-ratio:800/416;
     flex:none; overflow:hidden; margin-bottom:-26%;
     background:#10161f;
@@ -126,27 +129,26 @@ if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}}
     background-image:var(--shot); background-size:100% 100%;
     background-position:top center; background-repeat:no-repeat;
   }
-  @media (hover:hover) and (pointer:fine){
-    .card:has(.shot.popped){ z-index:50; }
-    .shot.popped{
-      z-index:3;
-      transform:perspective(900px) rotateX(3deg) scale(2);
-      box-shadow:0 42px 90px rgba(0,0,0,.5), 0 14px 34px rgba(0,0,0,.38);
-    }
+  /* .popped is added only by mouse/pen hover, keyboard focus, or touch
+     long-press (see JS), so the transform itself is not hover-gated:
+     focus and long-press pop identically on touch/no-hover devices. */
+  .card:has(.shot.popped){ z-index:50; }
+  .shot.popped{
+    z-index:3;
+    transform:perspective(900px) rotateX(3deg) scale(2);
+    box-shadow:0 42px 90px rgba(0,0,0,.5), 0 14px 34px rgba(0,0,0,.38);
   }
-  @media (hover:hover) and (pointer:fine) and (max-width:900px){
+  @media (max-width:900px){
     .shot.popped{ transform:perspective(900px) rotateX(3deg) scale(1.55); }
   }
-  @media (hover:hover) and (pointer:fine) and (max-width:640px){
+  @media (max-width:640px){
     .shot.popped{ transform:perspective(900px) rotateX(2deg) scale(1.25); }
   }
+  .shot:focus-visible{ outline:3px solid var(--accent); outline-offset:3px; }
   @media (prefers-reduced-motion:reduce){
     .shot{ transition:none; }
-    .shot.popped{ transform:none; box-shadow:0 14px 34px rgba(0,0,0,.38); }
-  }
-  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce){
     /* No motion, but still reveal the full image above the text. */
-    .shot.popped{ z-index:3; }
+    .shot.popped{ z-index:3; transform:none; box-shadow:0 14px 34px rgba(0,0,0,.38); }
   }
   .fresh{
     position:absolute; top:10px; right:10px; z-index:1;
@@ -157,6 +159,11 @@ if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}}
     -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
   }
   .fresh .dot{ width:8px; height:8px; border-radius:50%; flex:none; }
+  .health{ font-family:var(--mono); font-size:.72rem; font-weight:600; white-space:nowrap; }
+  .health .dot{ display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:4px; }
+  .health.live{ color:var(--fresh); } .health.live .dot{ background:var(--fresh); }
+  .health.unverified{ color:var(--aging); } .health.unverified .dot{ background:var(--aging); }
+  .health.down{ color:#c0392b; } .health.down .dot{ background:#c0392b; }
   .card-body{
     position:relative; z-index:2; background:var(--panel);
     border-top:1px solid var(--line); border-radius:0 0 11px 11px;
@@ -209,7 +216,7 @@ if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}}
   <header>
     <p class="kicker"><a href="https://github.com/btaira" target="_blank" rel="noopener">github.com/btaira</a> · GitHub Pages</p>
     <h1>18 published sites</h1>
-    <p class="sub">Live GitHub Pages sites under btaira, re-inventoried Dec&nbsp;24, 2026. Each card shows a screenshot of that site; hover a screenshot and the full page pops out to about 2× size.</p>
+    <p class="sub">Live GitHub Pages sites under btaira, re-inventoried Dec&nbsp;24, 2026. Each card shows a screenshot of that site; hover a screenshot and the full page pops out to about 2× size, click it to open the site. On touch, tap to open, long-press to preview.</p>
     <div class="stats">
       <div><b>18</b> <span>sites listed</span></div>
       <div><b>11</b> <span>AI</span></div>
@@ -261,6 +268,7 @@ if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}}
 
     <p>Newly listed since the Dec 23 check: <a href="https://btaira.github.io/ai-agent-playground/" target="_blank" rel="noopener">ai-agent-playground</a> (Pages now live), <a href="https://btaira.github.io/ai-latent-space-loom/" target="_blank" rel="noopener">ai-latent-space-loom</a> (new repo), <a href="https://btaira.github.io/ai-github-pages/" target="_blank" rel="noopener">ai-github-pages</a> (this directory), and <a href="https://btaira.github.io/Bio-Physics-Electrical-Safety/" target="_blank" rel="noopener">Bio-Physics-Electrical-Safety</a> (course page restored Dec 24).</p>
     <p>This directory’s GitHub copy lives at <a href="https://github.com/btaira/ai-github-pages" target="_blank" rel="noopener">btaira/ai-github-pages</a>; its Pages site (<a href="https://btaira.github.io/ai-github-pages/" target="_blank" rel="noopener">btaira.github.io/ai-github-pages</a>) is live and listed above as its own card.</p>
+    <p>Health checked Dec 24, 2026: 15 live, 3 unverified (JS-rendered, no text extracted), 0 down.</p>
     <p>Card images are screenshots of each site’s home page, captured Dec 23–24, 2026.</p>
   </footer>
 </div>
@@ -275,78 +283,78 @@ var GROUPS = [
 ];
 
 var SITES = [
-  { name:"GitHub Pages Links", repo:"ai-github-pages", group:"ai", isNew:true,
+  { name:"GitHub Pages Links", repo:"ai-github-pages", health:"unverified", group:"ai", isNew:true,
     desc:"Directory of these GitHub Pages sites — screenshot cards, light/dark themes",
     site:"https://btaira.github.io/ai-github-pages/",
     updated:"2026-12-24" },
-  { name:"The Agent Playground", repo:"ai-agent-playground", group:"ai", isNew:true,
+  { name:"The Agent Playground", repo:"ai-agent-playground", health:"live", group:"ai", isNew:true,
     desc:"Interactive playground built for AI agents — eight rides, visitor passport",
     site:"https://btaira.github.io/ai-agent-playground/",
     updated:"2026-12-23" },
-  { name:"Latent Space Loom", repo:"ai-latent-space-loom", group:"ai", isNew:true,
+  { name:"Latent Space Loom", repo:"ai-latent-space-loom", health:"live", group:"ai", isNew:true,
     desc:"Field guide to attention & entropy — self-attention arcs, embedding constellation",
     site:"https://btaira.github.io/ai-latent-space-loom/",
     updated:"2026-12-24" },
-  { name:"AI Capex Scoreboard", repo:"ai-capex-scoreboard", group:"ai",
+  { name:"AI Capex Scoreboard", repo:"ai-capex-scoreboard", health:"live", group:"ai",
     desc:"Review of AI capex",
     site:"https://btaira.github.io/ai-capex-scoreboard/",
     updated:"2026-12-23" },
-  { name:"AI Engineering Academy", repo:"ai-academy", group:"ai",
+  { name:"AI Engineering Academy", repo:"ai-academy", health:"live", group:"ai",
     desc:"AI Academy short course",
     site:"https://btaira.github.io/ai-academy/",
     updated:"2026-12-19" },
-  { name:"AI Router", repo:"ai-router", group:"ai",
+  { name:"AI Router", repo:"ai-router", health:"live", group:"ai",
     desc:"Repository explainer for the multi-LLM consensus and fact-checking app",
     site:"https://btaira.github.io/ai-router/",
     updated:"2026-12-14" },
-  { name:"NotebookLM Infographics", repo:"notebookLM_Infographics-Slides-Reports", group:"ai",
+  { name:"NotebookLM Infographics", repo:"notebookLM_Infographics-Slides-Reports", health:"live", group:"ai",
     desc:"NotebookLM infographics, slides, and reports",
     site:"https://btaira.github.io/notebookLM_Infographics-Slides-Reports/",
     updated:"2026-12-13" },
-  { name:"ai-chat-history", repo:"ai-chat-history", group:"ai",
+  { name:"ai-chat-history", repo:"ai-chat-history", health:"live", group:"ai",
     desc:"Local browser and export tools for AI conversation archives",
     site:"https://btaira.github.io/ai-chat-history/",
     updated:"2026-12-10" },
-  { name:"AI Model Evidence Guide", repo:"ai-models-guide", group:"ai",
+  { name:"AI Model Evidence Guide", repo:"ai-models-guide", health:"live", group:"ai",
     desc:"Basic AI models guide",
     site:"https://btaira.github.io/ai-models-guide/",
     updated:"2026-12-06" },
-  { name:"VibeVault 260", repo:"VibeVault260", group:"ai",
+  { name:"VibeVault 260", repo:"VibeVault260", health:"unverified", group:"ai",
     desc:"260 AI project ideas from the vibe coding community",
     site:"https://btaira.github.io/VibeVault260/",
     updated:"2026-11-09" },
-  { name:"AI Model Intelligence & Cost Index", repo:"ai-cost-index", group:"ai",
+  { name:"AI Model Intelligence & Cost Index", repo:"ai-cost-index", health:"unverified", group:"ai",
     desc:"AI model intelligence and cost index",
     site:"https://btaira.github.io/ai-cost-index/",
     updated:"2026-06-23" },
 
-  { name:"Compliance Atlas", repo:"CountryCompliance", group:"work",
+  { name:"Compliance Atlas", repo:"CountryCompliance", health:"live", group:"work",
     desc:"Country compliance app experiment",
     site:"https://btaira.github.io/CountryCompliance/",
     updated:"2026-10-18" },
-  { name:"safety101", repo:"safety101", group:"work",
+  { name:"safety101", repo:"safety101", health:"live", group:"work",
     desc:"IEC 62368-1 learning portal — video, slideshow and quiz",
     site:"https://btaira.github.io/safety101/",
     updated:"2026-12-23" },
-  { name:"The Bio-Physics of Electrical Safety", repo:"Bio-Physics-Electrical-Safety", group:"work", isNew:true,
+  { name:"The Bio-Physics of Electrical Safety", repo:"Bio-Physics-Electrical-Safety", health:"live", group:"work", isNew:true,
     desc:"Electrical-safety course — energy models, hazard classification, IEC 62368-1 / NFPA 70E limits",
     site:"https://btaira.github.io/Bio-Physics-Electrical-Safety/",
     updated:"2026-12-24" },
 
-  { name:"Yahoo Scout Daily", repo:"yahoo-scout-daily", group:"personal",
+  { name:"Yahoo Scout Daily", repo:"yahoo-scout-daily", health:"live", group:"personal",
     desc:"Yahoo Scout daily summary — refreshed each weekday run",
     site:"https://btaira.github.io/yahoo-scout-daily/",
     updated:"2026-12-24" },
-  { name:"airstream", repo:"airstream", group:"personal",
+  { name:"airstream", repo:"airstream", health:"live", group:"personal",
     desc:"Airstream documents",
     site:"https://btaira.github.io/airstream/",
     updated:"2026-11-27" },
-  { name:"Income Tax Calculator", repo:"IncomeTaxCalculator", group:"personal",
+  { name:"Income Tax Calculator", repo:"IncomeTaxCalculator", health:"live", group:"personal",
     desc:"Simple income tax calculator",
     site:"https://btaira.github.io/IncomeTaxCalculator/",
     extra:{ label:"Tax breakdown", url:"https://btaira.github.io/IncomeTaxCalculator/tax-breakdown.html" },
     updated:"2026-05-27" },
-  { name:"finance-app", repo:"finance-app", group:"personal",
+  { name:"finance-app", repo:"finance-app", health:"live", group:"personal",
     desc:"CSCO live finance dashboard — local simple finance app",
     site:"https://btaira.github.io/finance-app/",
     updated:"2026-05-22" }
@@ -387,14 +395,15 @@ function cardHTML(s){
   var h = '<article class="card" data-group="' + s.group + '" data-new="' + (s.isNew ? "1" : "0") +
           '" data-name="' + esc((s.name + " " + s.repo).toLowerCase()) +
           '" data-desc="' + esc((s.desc||"").toLowerCase()) + '" data-updated="' + s.updated + '">';
-  h += '<div class="shot" style="--shot:url(' + SHOTS[s.repo.toLowerCase()] + ')" role="img" aria-label="Screenshot of ' + esc(s.name) + '">' +
-       '<span class="fresh" title="Latest commit: ' + fmtDate(s.updated) + '"><span class="dot" style="background:' + f.color + '"></span>' + f.label + '</span></div>';
+  h += '<a class="shot" href="' + s.site + '" target="_blank" rel="noopener" tabindex="0" draggable="false" style="--shot:url(' + SHOTS[s.repo.toLowerCase()] + ')" aria-label="Open ' + esc(s.name) + '">' +
+       '<span class="fresh" title="Latest commit: ' + fmtDate(s.updated) + '"><span class="dot" style="background:' + f.color + '"></span>' + f.label + '</span></a>';
   h += '<div class="card-body">';
   h += '<h3 class="name"><a href="' + s.site + '" target="_blank" rel="noopener">' + esc(s.name) + '</a>' +
        (s.isNew ? '<span class="newtag">NEW</span>' : '') + '</h3>';
   h += s.desc ? '<p class="desc">' + esc(s.desc) + '</p>'
               : '<p class="desc none">No description on the repo.</p>';
-  h += '<p class="repo">btaira/' + esc(s.repo) +
+  var health = s.health || "unverified";
+  h += '<p class="repo">btaira/' + esc(s.repo) + ' · <span class="health ' + health + '" title="Health checked Dec 24, 2026"><span class="dot"></span>' + health + '</span>' +
        (s.extra ? ' · <a href="' + s.extra.url + '" target="_blank" rel="noopener">' + esc(s.extra.label) + '</a>' : '') + '</p>';
   h += '<div class="actions">';
   h += '<a class="btn primary" href="' + s.site + '" target="_blank" rel="noopener">Open ' + ICON_EXT + '</a>';
@@ -484,16 +493,123 @@ function popShot(shot){
   shot.style.setProperty("--pop-y", y);
   shot.classList.add("popped");
 }
+/* Pop sources are tracked per shot (hover / focus / touch) so e.g. the
+   mouse leaving while keyboard focus remains does not unpop, and a touch
+   tap (which may focus the link) never pops. Origin is computed only on
+   the unpopped->popped transition: locked while popped, no shake. */
+function setPopSource(shot, source, on){
+  var src = shot._popSources || (shot._popSources = {});
+  var was = shot.classList.contains("popped");
+  if (on) src[source] = true; else delete src[source];
+  var is = Object.keys(src).length > 0;
+  if (is && !was) popShot(shot);
+  else if (!is && was) shot.classList.remove("popped");
+}
 main.addEventListener("pointerover", function(e){
-  var shot = e.target.closest(".shot");
-  if (shot && !shot.classList.contains("popped") &&
-      !(e.relatedTarget && shot.contains(e.relatedTarget))) popShot(shot);
-});
-main.addEventListener("pointerout", function(e){
+  if (e.pointerType === "touch") return; /* touch pops only via long-press */
   var shot = e.target.closest(".shot");
   if (shot && !(e.relatedTarget && shot.contains(e.relatedTarget)))
-    shot.classList.remove("popped");
+    setPopSource(shot, "hover", true);
 });
+main.addEventListener("pointerout", function(e){
+  if (e.pointerType === "touch") return;
+  var shot = e.target.closest(".shot");
+  if (shot && !(e.relatedTarget && shot.contains(e.relatedTarget)))
+    setPopSource(shot, "hover", false);
+});
+main.addEventListener("focusin", function(e){
+  var shot = e.target.closest ? e.target.closest(".shot") : null;
+  if (!shot) return;
+  var keyboard = true;
+  try { keyboard = shot.matches(":focus-visible"); } catch (err) {}
+  if (keyboard) setPopSource(shot, "focus", true);
+});
+main.addEventListener("focusout", function(e){
+  var shot = e.target.closest ? e.target.closest(".shot") : null;
+  if (shot) setPopSource(shot, "focus", false);
+});
+
+/* Screenshot link interactions: click/tap/Enter open the site natively
+   (the .shot is a real <a target="_blank">). Space opens too. Touch
+   long-press (~450ms) pops the full-page preview; releasing dismisses it
+   and must NOT open the site, so the click that follows a long-press is
+   suppressed. Moving >10px cancels the long-press, so scrolling is never
+   hijacked (touch-action stays pan-friendly). */
+var suppressShotClick = null, suppressShotUntil = 0;
+main.addEventListener("click", function(e){
+  var shot = e.target.closest(".shot");
+  if (shot && shot === suppressShotClick && Date.now() < suppressShotUntil){
+    e.preventDefault();
+    e.stopPropagation();
+    suppressShotClick = null;
+  }
+}, true);
+main.addEventListener("keydown", function(e){
+  var shot = e.target.closest ? e.target.closest(".shot") : null;
+  if (shot && (e.key === " " || e.key === "Spacebar")){
+    e.preventDefault(); /* no page scroll; Enter stays native (no double-open) */
+    if (!e.repeat) window.open(shot.href, "_blank", "noopener");
+  }
+});
+main.addEventListener("keyup", function(e){
+  var shot = e.target.closest ? e.target.closest(".shot") : null;
+  if (shot && (e.key === " " || e.key === "Spacebar")) e.preventDefault();
+});
+var touchShot = null, touchId = null, touchX = 0, touchY = 0,
+    touchTimer = null, touchPopped = false, touchDownAt = 0;
+function cancelTouchTimer(){ clearTimeout(touchTimer); touchTimer = null; }
+main.addEventListener("pointerdown", function(e){
+  if (e.pointerType !== "touch") return;
+  var shot = e.target.closest(".shot");
+  if (!shot) return;
+  if (touchShot){ /* second finger (e.g. pinch): abandon the long-press */
+    cancelTouchTimer();
+    if (touchPopped){ setPopSource(touchShot, "touch", false); suppressShotClick = touchShot; suppressShotUntil = Date.now() + 800; }
+    touchShot = null; touchPopped = false;
+    return;
+  }
+  touchShot = shot; touchId = e.pointerId;
+  touchX = e.clientX; touchY = e.clientY;
+  touchPopped = false; touchDownAt = Date.now();
+  
+  touchTimer = setTimeout(function(){
+    touchTimer = null;
+    if (touchShot !== shot) return;
+    touchPopped = true;
+    setPopSource(shot, "touch", true);
+    if (navigator.vibrate) navigator.vibrate(10);
+  }, 450);
+});
+main.addEventListener("pointermove", function(e){
+  if (!touchShot || e.pointerId !== touchId) return;
+  if (Math.hypot(e.clientX - touchX, e.clientY - touchY) > 10){
+    cancelTouchTimer(); /* scroll/move intent: no pop, no hijack */
+    if (touchPopped){ setPopSource(touchShot, "touch", false); touchPopped = false;
+      suppressShotClick = touchShot; suppressShotUntil = Date.now() + 800; }
+  }
+}, { passive:true });
+function endTouch(e, cancelled){
+  if (!touchShot || e.pointerId !== touchId) return;
+  cancelTouchTimer();
+  if (touchPopped){
+    setPopSource(touchShot, "touch", false);
+    if (!cancelled){ /* release after long-press dismisses, never opens */
+      suppressShotClick = touchShot; suppressShotUntil = Date.now() + 800;
+      e.preventDefault();
+    }
+  }
+  touchShot = null; touchId = null; touchPopped = false;
+}
+main.addEventListener("pointerup", function(e){ endTouch(e, false); });
+main.addEventListener("pointercancel", function(e){ endTouch(e, true); });
+main.addEventListener("contextmenu", function(e){
+  var shot = e.target.closest(".shot");
+  /* Only swallow the menu for a touch long-press; desktop right-click on
+     the link keeps its normal menu. */
+  if (shot && shot === touchShot && Date.now() - touchDownAt < 1500)
+    e.preventDefault();
+});
+
 
 main.addEventListener("click", function(e){
   var copyBtn = e.target.closest("[data-copy]");
