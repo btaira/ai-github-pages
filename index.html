@@ -99,9 +99,26 @@ if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}}
   @media (max-width:420px){ .grid{ grid-template-columns:1fr; } }
 
   .card{
-    overflow:hidden; background:var(--panel); color:var(--ink);
+    position:relative; overflow:hidden; background:var(--panel); color:var(--ink);
     border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow);
     display:flex; flex-direction:column;
+    transform-origin:var(--pop-x,50%) var(--pop-y,50%);
+    transition:transform .32s cubic-bezier(.18,1.35,.3,1), box-shadow .32s ease;
+  }
+  /* Hover: the card pops out ~2x toward the viewer, like the page opening up.
+     Fine-pointer devices only, so touch taps are never trapped by hover. */
+  @media (hover:hover) and (pointer:fine){
+    .card:hover, .card:focus-within{
+      z-index:50;
+      transform:perspective(900px) rotateX(3deg) scale(2);
+      box-shadow:0 42px 90px rgba(0,0,0,.5), 0 14px 34px rgba(0,0,0,.38);
+    }
+  }
+  @media (hover:hover) and (pointer:fine) and (max-width:900px){
+    .card:hover, .card:focus-within{ transform:perspective(900px) rotateX(3deg) scale(1.55); }
+  }
+  @media (hover:hover) and (pointer:fine) and (max-width:640px){
+    .card:hover, .card:focus-within{ transform:perspective(900px) rotateX(2deg) scale(1.25); }
   }
   .card[hidden]{ display:none; }
   .shot{
@@ -115,6 +132,8 @@ if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}}
   }
   .card:hover .shot::before, .card:focus-within .shot::before{ transform:scale(1.06); }
   @media (prefers-reduced-motion:reduce){
+    .card{ transition:none; }
+    .card:hover, .card:focus-within{ transform:none; box-shadow:var(--shadow); }
     .shot::before{ transition:none; }
     .card:hover .shot::before, .card:focus-within .shot::before{ transform:none; }
   }
@@ -174,7 +193,7 @@ if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}}
   <header>
     <p class="kicker"><a href="https://github.com/btaira" target="_blank" rel="noopener">github.com/btaira</a> · GitHub Pages</p>
     <h1>18 published sites</h1>
-    <p class="sub">Live GitHub Pages sites under btaira, re-inventoried Dec&nbsp;24, 2026. Each card shows a screenshot of that site; hover to zoom in.</p>
+    <p class="sub">Live GitHub Pages sites under btaira, re-inventoried Dec&nbsp;24, 2026. Each card shows a screenshot of that site; hover a card and it pops out to about 2× size.</p>
     <div class="stats">
       <div><b>18</b> <span>sites listed</span></div>
       <div><b>11</b> <span>AI</span></div>
@@ -431,6 +450,24 @@ document.addEventListener("keydown", function(e){
     e.preventDefault();
     document.getElementById("q").focus();
   }
+});
+
+/* Pop-out origin: grow inward from viewport edges so the 2x card stays on screen. */
+function setPopOrigin(card){
+  var r = card.getBoundingClientRect();
+  var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  var x = cx < window.innerWidth * 0.35 ? "12%" : (cx > window.innerWidth * 0.65 ? "88%" : "50%");
+  var y = cy < window.innerHeight * 0.3 ? "8%" : (cy > window.innerHeight * 0.7 ? "92%" : "50%");
+  card.style.setProperty("--pop-x", x);
+  card.style.setProperty("--pop-y", y);
+}
+main.addEventListener("mouseover", function(e){
+  var card = e.target.closest(".card");
+  if (card) setPopOrigin(card);
+});
+main.addEventListener("focusin", function(e){
+  var card = e.target.closest(".card");
+  if (card) setPopOrigin(card);
 });
 
 main.addEventListener("click", function(e){
