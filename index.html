@@ -158,29 +158,30 @@
     display:flex; flex-direction:column;
   }
   .card[hidden]{ display:none; }
-  /* The screenshot layer is the FULL page frame (800x416, nothing cropped),
-     but the link itself occupies only the visible top half (800x208). The
-     full-height .shot-img extends behind the opaque text block, which hides
-     its bottom half at rest like a panel slid over the picture. Hovering,
-     keyboard-focusing, or touch-long-pressing the visible half pops the
-     whole screenshot out ~2x, above the text and its neighbors, so the full
-     page can be made out; the name, description and buttons below never
-     move or scale. One smooth scale only — no tilt, no overshoot bounce,
-     no extra inner zoom — and the transform origin is precomputed per card
-     and locked while popped (see setPopOrigins), so the preview sits still
-     as the pointer moves inside it. Click/tap/Enter/Space opens the site. */
+  /* The screenshot is the FULL page frame (800x416, nothing cropped) and
+     takes up about half the card at rest, with the text block below it.
+     Hovering, keyboard-focusing, or touch-long-pressing it pops the whole
+     screenshot out larger (~2.2x desktop), above the text and its
+     neighbors; the name, description and buttons below never move or
+     scale. One smooth scale only — no tilt, no overshoot bounce, no extra
+     inner zoom — and the transform origin is precomputed per card and
+     locked while popped (see setPopOrigins), so the preview sits still
+     as the pointer moves inside it. Click/tap/Enter/Space opens the site.
+     Pop breakpoints 963/647 track the grid's 3-col/2-col transitions
+     (964/648, from .wrap max-width + grid minmax) so wide 2-col cards
+     never pop wider than the viewport. */
   .shot{
     display:block; cursor:pointer; text-decoration:none;
     -webkit-touch-callout:none; -webkit-user-select:none; user-select:none;
     touch-action:manipulation;
     position:relative; z-index:1; flex:none;
-    aspect-ratio:800/208;
+    aspect-ratio:800/416;
   }
   .shot-img{
     display:block; position:absolute; left:0; top:0;
-    width:100%; height:200%; overflow:hidden;
+    width:100%; height:100%; overflow:hidden;
     background:#10161f;
-    border-radius:16px;
+    border-radius:16px 16px 0 0;
     transform-origin:var(--pop-x,50%) var(--pop-y,100%);
     transition:transform .28s ease-out, box-shadow .28s ease-out;
   }
@@ -192,14 +193,14 @@
     .card:hover, .card:has(.shot:focus-visible){ z-index:50; }
     .shot:hover, .shot:focus-visible{ z-index:3; }
     .shot:hover .shot-img, .shot:focus-visible .shot-img{
-      transform:scale(2);
+      transform:scale(2.2);
       box-shadow:0 42px 90px rgba(0,0,0,.5), 0 14px 34px rgba(0,0,0,.38), inset 0 0 0 2px #101B45;
     }
-    @media (max-width:900px){
-      .shot:hover .shot-img, .shot:focus-visible .shot-img{ transform:scale(1.55); }
+    @media (max-width:963px){
+      .shot:hover .shot-img, .shot:focus-visible .shot-img{ transform:scale(1.8); }
     }
-    @media (max-width:640px){
-      .shot:hover .shot-img, .shot:focus-visible .shot-img{ transform:scale(1.25); }
+    @media (max-width:647px){
+      .shot:hover .shot-img, .shot:focus-visible .shot-img{ transform:scale(1.35); }
     }
   }
   /* Touch long-press (.popped, see JS) and keyboard-focus pop: same
@@ -207,16 +208,16 @@
   .card:has(.shot.popped), .card:has(.shot:focus-visible){ z-index:50; }
   .shot.popped, .shot:focus-visible{ z-index:3; }
   .shot.popped .shot-img, .shot:focus-visible .shot-img{
-    transform:scale(2);
+    transform:scale(2.2);
     box-shadow:0 42px 90px rgba(0,0,0,.5), 0 14px 34px rgba(0,0,0,.38), inset 0 0 0 2px #101B45;
   }
-  @media (max-width:900px){ .shot.popped .shot-img, .shot:focus-visible .shot-img{ transform:scale(1.55); } }
-  @media (max-width:640px){ .shot.popped .shot-img, .shot:focus-visible .shot-img{ transform:scale(1.25); } }
+  @media (max-width:963px){ .shot.popped .shot-img, .shot:focus-visible .shot-img{ transform:scale(1.8); } }
+  @media (max-width:647px){ .shot.popped .shot-img, .shot:focus-visible .shot-img{ transform:scale(1.35); } }
   .shot:focus-visible{ outline:3px solid var(--accent); outline-offset:3px; }
   @media (prefers-reduced-motion:reduce){
     .shot-img{ transition:none; }
-    /* No scaling, but the raised z-index still lifts the full frame —
-       both halves — above the text block. */
+    /* No scaling; the full frame is already visible at rest, so hover/
+       focus/long-press shows only the shadow + inset border as a cue. */
     .shot:hover, .shot:focus-visible, .shot.popped{ z-index:3; }
     .shot:hover .shot-img, .shot:focus-visible .shot-img, .shot.popped .shot-img{
       transform:none;
@@ -231,14 +232,13 @@
     border-radius:999px; padding:3px 10px; white-space:nowrap;
   }
   .fresh .dot{ width:8px; height:8px; border-radius:50%; flex:none; }
-  /* Opaque pastel panel over the screenshot layer's bottom half, so the text
-     block is what hides the lower half of the page image at rest. Pastels
-     rotate sky/mint/gold/coral/lavender; ink stays navy in both themes. */
+  /* Opaque pastel text panel below the screenshot (about half the card).
+     Pastels rotate sky/mint/gold/coral/lavender; ink stays navy in both
+     themes. */
   .card-body{
     position:relative; z-index:2;
     background:var(--sky); border-top:2px solid #101B45;
-    border-radius:18px 18px 16px 16px;
-    box-shadow:0 -8px 20px rgba(16,27,69,.20);
+    border-radius:0 0 16px 16px;
     padding:12px 16px 16px; display:flex; flex-direction:column; gap:7px; flex:1;
   }
   .grid .card:nth-child(5n+2) .card-body{ background:var(--mint); }
@@ -306,7 +306,7 @@
   <header>
     <p class="kicker"><a href="https://github.com/btaira" target="_blank" rel="noopener">github.com/btaira</a> · GitHub Pages</p>
     <h1><span class="hl">19 published sites</span></h1>
-    <p class="sub">Live GitHub Pages sites under btaira, re-inventoried Dec&nbsp;25, 2026. Each card’s text block hides the bottom half of its screenshot; hover a screenshot and the full page pops out to about 2× size, click it to open the site. On touch, tap to open, long-press to preview.</p>
+    <p class="sub">Live GitHub Pages sites under btaira, re-inventoried Dec&nbsp;25, 2026. Each card’s screenshot takes up about half the card; hover it and the full page pops out larger, click it to open the site. On touch, tap to open, long-press to preview.</p>
     <div class="bynumbers">
       <h2>By the numbers</h2>
       <div class="stats">
@@ -647,9 +647,9 @@ main.addEventListener("click", function(e){
    enlarged preview inside the viewport and, where there is room above, anchors
    its bottom edge so it grows upward, clear of the text below. */
 function popScale(){
-  if (window.innerWidth <= 640) return 1.25;
-  if (window.innerWidth <= 900) return 1.55;
-  return 2;
+  if (window.innerWidth <= 647) return 1.35;
+  if (window.innerWidth <= 963) return 1.8;
+  return 2.2;
 }
 function setOriginVar(card, name, frac){
   var v = (frac * 100).toFixed(1) + "%";
