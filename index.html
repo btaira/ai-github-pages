@@ -99,43 +99,45 @@ if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}}
   @media (max-width:420px){ .grid{ grid-template-columns:1fr; } }
 
   .card{
-    position:relative; overflow:hidden; background:var(--panel); color:var(--ink);
+    position:relative; overflow:visible; background:var(--panel); color:var(--ink);
     border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow);
     display:flex; flex-direction:column;
-    transform-origin:var(--pop-x,50%) var(--pop-y,50%);
-    transition:transform .32s cubic-bezier(.18,1.35,.3,1), box-shadow .32s ease;
   }
-  /* Hover: the card pops out ~2x toward the viewer, like the page opening up.
-     Fine-pointer devices only, so touch taps are never trapped by hover. */
+  .card[hidden]{ display:none; }
+  /* Hover: ONLY the page preview (.shot) pops out ~2x toward the viewer, like
+     the page opening up. Title/description/buttons below never move or scale.
+     JS toggles .popped on pointerenter/leave of the preview itself (no CSS
+     :hover transform, no mousemove handling), so the enlarged preview is
+     rock-stable while the cursor moves anywhere inside it: no origin
+     recomputation, no enter/leave flicker, no overshoot easing. */
+  .shot{
+    position:relative; height:132px; flex:none; overflow:hidden;
+    background:#10161f; border-bottom:1px solid var(--line);
+    border-radius:11px 11px 0 0;
+    transform-origin:var(--pop-x,50%) var(--pop-y,50%);
+    transition:transform .3s ease-out, box-shadow .3s ease-out, border-radius .3s ease-out;
+  }
+  .shot::before{
+    content:""; position:absolute; inset:0;
+    background-image:var(--shot); background-size:cover; background-position:top center;
+  }
   @media (hover:hover) and (pointer:fine){
-    .card:hover, .card:focus-within{
-      z-index:50;
+    .card:has(.shot.popped){ z-index:50; }
+    .shot.popped{
+      z-index:50; border-radius:12px;
       transform:perspective(900px) rotateX(3deg) scale(2);
       box-shadow:0 42px 90px rgba(0,0,0,.5), 0 14px 34px rgba(0,0,0,.38);
     }
   }
   @media (hover:hover) and (pointer:fine) and (max-width:900px){
-    .card:hover, .card:focus-within{ transform:perspective(900px) rotateX(3deg) scale(1.55); }
+    .shot.popped{ transform:perspective(900px) rotateX(3deg) scale(1.55); }
   }
   @media (hover:hover) and (pointer:fine) and (max-width:640px){
-    .card:hover, .card:focus-within{ transform:perspective(900px) rotateX(2deg) scale(1.25); }
+    .shot.popped{ transform:perspective(900px) rotateX(2deg) scale(1.25); }
   }
-  .card[hidden]{ display:none; }
-  .shot{
-    position:relative; height:132px; flex:none; overflow:hidden;
-    background:#10161f; border-bottom:1px solid var(--line);
-  }
-  .shot::before{
-    content:""; position:absolute; inset:0;
-    background-image:var(--shot); background-size:cover; background-position:top center;
-    transition:transform .35s ease;
-  }
-  .card:hover .shot::before, .card:focus-within .shot::before{ transform:scale(1.06); }
   @media (prefers-reduced-motion:reduce){
-    .card{ transition:none; }
-    .card:hover, .card:focus-within{ transform:none; box-shadow:var(--shadow); }
-    .shot::before{ transition:none; }
-    .card:hover .shot::before, .card:focus-within .shot::before{ transform:none; }
+    .shot{ transition:none; }
+    .shot.popped{ transform:none; box-shadow:none; }
   }
   .fresh{
     position:absolute; top:10px; right:10px; z-index:1;
@@ -193,7 +195,7 @@ if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}}
   <header>
     <p class="kicker"><a href="https://github.com/btaira" target="_blank" rel="noopener">github.com/btaira</a> · GitHub Pages</p>
     <h1>18 published sites</h1>
-    <p class="sub">Live GitHub Pages sites under btaira, re-inventoried Dec&nbsp;24, 2026. Each card shows a screenshot of that site; hover a card and it pops out to about 2× size.</p>
+    <p class="sub">Live GitHub Pages sites under btaira, re-inventoried Dec&nbsp;24, 2026. Each card shows a screenshot of that site; hover a screenshot and the page pops out to about 2× size.</p>
     <div class="stats">
       <div><b>18</b> <span>sites listed</span></div>
       <div><b>11</b> <span>AI</span></div>
@@ -452,31 +454,31 @@ document.addEventListener("keydown", function(e){
   }
 });
 
-/* Pop-out origin: grow inward from viewport edges so the 2x card stays on screen. */
-function setPopOrigin(card){
-  var r = card.getBoundingClientRect();
+/* Preview pop-out: only the screenshot (.shot) scales; text/buttons stay put.
+   Origin is computed once from the UNSCALED preview rect on entry (grow inward
+   from viewport edges so the 2x preview stays on screen), then .popped is
+   added. Nothing runs on mousemove and the origin is never recomputed while
+   popped, so moving around inside the enlarged preview cannot shake it.
+   pointerleave uses the enlarged bounds: it fires once, when the cursor truly
+   leaves the popped preview, restoring access to the buttons below. */
+function popShot(shot){
+  var r = shot.getBoundingClientRect();
   var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
   var x = cx < window.innerWidth * 0.35 ? "12%" : (cx > window.innerWidth * 0.65 ? "88%" : "50%");
   var y = cy < window.innerHeight * 0.3 ? "8%" : (cy > window.innerHeight * 0.7 ? "92%" : "50%");
-  card.style.setProperty("--pop-x", x);
-  card.style.setProperty("--pop-y", y);
+  shot.style.setProperty("--pop-x", x);
+  shot.style.setProperty("--pop-y", y);
+  shot.classList.add("popped");
 }
-/* Set origin once per entry: recomputing from the scaled rect would make the card jump. */
-main.addEventListener("mouseover", function(e){
-  var card = e.target.closest(".card");
-  if (card && !card.dataset.popSet){ setPopOrigin(card); card.dataset.popSet = "1"; }
+main.addEventListener("pointerover", function(e){
+  var shot = e.target.closest(".shot");
+  if (shot && !shot.classList.contains("popped") &&
+      !(e.relatedTarget && shot.contains(e.relatedTarget))) popShot(shot);
 });
-main.addEventListener("focusin", function(e){
-  var card = e.target.closest(".card");
-  if (card && !card.dataset.popSet){ setPopOrigin(card); card.dataset.popSet = "1"; }
-});
-main.addEventListener("mouseout", function(e){
-  var card = e.target.closest(".card");
-  if (card && !card.contains(e.relatedTarget)) delete card.dataset.popSet;
-});
-main.addEventListener("focusout", function(e){
-  var card = e.target.closest(".card");
-  if (card && !card.contains(e.relatedTarget) && !card.matches(":hover")) delete card.dataset.popSet;
+main.addEventListener("pointerout", function(e){
+  var shot = e.target.closest(".shot");
+  if (shot && !(e.relatedTarget && shot.contains(e.relatedTarget)))
+    shot.classList.remove("popped");
 });
 
 main.addEventListener("click", function(e){
