@@ -158,44 +158,38 @@
     display:flex; flex-direction:column;
   }
   .card[hidden]{ display:none; }
-  /* The screenshot is the FULL page frame (800x416, nothing cropped).
-     At rest its frame is about half the card tall, but the opaque text
-     panel overlaps it: the negative bottom margin (-26% of card width =
-     half the image height, since the image is 52% of card width tall)
-     pulls the text up over the image's bottom half, so only the top
-     half of the screenshot shows. Hovering, keyboard-focusing, or
-     touch-long-pressing raises the image ABOVE the text (z-index 3 vs
-     the panel's 2; the card itself goes to 50, and nothing clips it —
-     card/grid/section overflow stays visible) and pops the whole
-     screenshot out larger (~2.2x desktop), revealing the entire frame
-     including the bottom half hidden at rest. The name, description
-     and buttons below never move or
-     scale. One smooth scale only — no tilt, no overshoot bounce, no extra
-     inner zoom — and the transform origin is precomputed per card and
-     locked while popped (see setPopOrigins), so the preview sits still
-     as the pointer moves inside it. Click/tap/Enter/Space opens the site.
-     Pop breakpoints 963/647 track the grid's 3-col/2-col transitions
-     (964/648, from .wrap max-width + grid minmax) so wide 2-col cards
-     never pop wider than the viewport. */
+  /* Card split 50/50 at rest: top half is the screenshot, bottom half
+     is the text panel. NO overlap — the text never covers any part of
+     the image and the image never runs behind the text. The screenshot
+     is the FULL page frame (800x416) shown complete in its top-half
+     area (background-size:contain, nothing cropped). Hovering,
+     keyboard-focusing, or touch-long-pressing pops ONLY the image out
+     larger (~2.2x desktop) above the card, showing 100% of the site
+     screenshot — entire frame visible, nothing clipped by text, card,
+     or viewport (card/grid/section overflow stays visible; edge-aware
+     locked origin). The name, description and buttons below never move
+     or scale. One smooth scale only — no tilt, no bounce, no shake.
+     Click/tap/Enter/Space opens the site. Pop breakpoints 963/647
+     track the grid's column transitions so wide cards never pop wider
+     than the viewport. */
   .shot{
     display:block; cursor:pointer; text-decoration:none;
     -webkit-touch-callout:none; -webkit-user-select:none; user-select:none;
     touch-action:manipulation;
     position:relative; z-index:1; flex:none;
     aspect-ratio:800/416;
-    margin-bottom:-26%;
   }
   .shot-img{
     display:block; position:absolute; left:0; top:0;
     width:100%; height:100%; overflow:hidden;
-    background:#10161f;
-    border-radius:16px;
+    background:#FFFDF7;
+    border-radius:16px 16px 0 0;
     transform-origin:var(--pop-x,50%) var(--pop-y,100%);
     transition:transform .28s ease-out, box-shadow .28s ease-out;
   }
   .shot-img::before{
     content:""; position:absolute; inset:0;
-    background-image:var(--shot); background-size:100% 100%; background-position:top center;
+    background-image:var(--shot); background-size:contain; background-repeat:no-repeat; background-position:center;
   }
   @media (hover:hover) and (pointer:fine){
     .card:hover, .card:has(.shot:focus-visible){ z-index:50; }
@@ -224,9 +218,8 @@
   .shot:focus-visible{ outline:3px solid var(--accent); outline-offset:3px; }
   @media (prefers-reduced-motion:reduce){
     .shot-img{ transition:none; }
-    /* No scaling; hover/focus/long-press still raises the image above
-       the text panel (z-index below), revealing the full frame —
-       including the bottom half hidden at rest — with shadow + inset
+    /* No scaling; the full screenshot is already visible at rest in
+       the top half — hover/focus/long-press just adds shadow + inset
        border as the cue. */
     .shot:hover, .shot:focus-visible, .shot.popped{ z-index:3; }
     .shot:hover .shot-img, .shot:focus-visible .shot-img, .shot.popped .shot-img{
@@ -242,12 +235,11 @@
     border-radius:999px; padding:3px 10px; white-space:nowrap;
   }
   .fresh .dot{ width:8px; height:8px; border-radius:50%; flex:none; }
-  /* Opaque pastel text panel (about half the card). It sits above the
-     screenshot at rest (z-index 2 vs 1), covering the image's bottom
-     half; the popped image rises above it. Pastels rotate
+  /* Pastel text panel: the bottom half of the card, below the
+     screenshot, never overlapping it. Pastels rotate
      sky/mint/gold/coral/lavender; ink stays navy in both themes. */
   .card-body{
-    position:relative; z-index:2;
+    position:relative; z-index:1;
     background:var(--sky); border-top:2px solid #101B45;
     border-radius:0 0 16px 16px;
     padding:12px 16px 16px; display:flex; flex-direction:column; gap:7px; flex:1;
@@ -317,7 +309,7 @@
   <header>
     <p class="kicker"><a href="https://github.com/btaira" target="_blank" rel="noopener">github.com/btaira</a> · GitHub Pages</p>
     <h1><span class="hl">19 published sites</span></h1>
-    <p class="sub">Live GitHub Pages sites under btaira, re-inventoried Dec&nbsp;25, 2026. Each card’s screenshot peeks out from behind the text — hover it and the full page, bottom half included, pops out larger; click it to open the site. On touch, tap to open, long-press to preview.</p>
+    <p class="sub">Live GitHub Pages sites under btaira, re-inventoried Dec&nbsp;25, 2026. Each card is half screenshot, half text — hover the screenshot and it pops out larger showing the site’s full screen; click it to open the site. On touch, tap to open, long-press to preview.</p>
     <div class="bynumbers">
       <h2>By the numbers</h2>
       <div class="stats">
