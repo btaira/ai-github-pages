@@ -15,3 +15,12 @@ A searchable collection of GitHub Pages projects. Select a category, sort by rec
 
 - 2026-12-26 — Added the illustrated library header, category filters with counts, compact mobile search, viewport-aware previews and a new directory screenshot.
 - 2026-12-26 — Added A Sonnet for Another Machine. The inventory reached 20 sites (13 AI, 3 Work / Compliance and 4 Personal / Tools). The inventory check recorded all 20 live. Updated Accelerator Atlas, NotebookLM and directory screenshots.
+
+## Versions
+
+The row at the top of the page shows the version, when the site status was last checked, and the next refresh. Its text is in `index.html`, so an old cached script cannot leave it empty. Update the version there and in the footer on every change.
+
+- **Minor (v1.0 → v1.1):** a content refresh, a fix, or a small change.
+- **Major (v1.x → v2.0):** a redesign, or a section added or removed.
+
+The [commit history](https://github.com/btaira/ai-github-pages/commits/main/) is the changelog: one commit per version, titled `v1.1: what changed`. The header links to all sites and to this repository, and its Light / Dark / Auto choice is shared by every btaira.github.io page.

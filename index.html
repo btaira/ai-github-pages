@@ -7,9 +7,10 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFDF7" />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1738" />
 <script>
-  /* Apply ?theme=light|dark before first paint so there is no flash of the wrong theme. */
+  /* Apply ?theme=light|dark, or the saved choice, before first paint so there is no flash of the wrong theme. */
   (function(){
     var t = new URLSearchParams(location.search).get("theme");
+    try { t = t || localStorage.getItem("bt-theme"); } catch (e) {} /* key shared by every btaira.github.io page */
     if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
   })();
 </script>
@@ -63,15 +64,12 @@
   button,select{ font:inherit; cursor:pointer; }
   :focus-visible{ outline:3px solid var(--accent); outline-offset:3px; }
   .wrap{ max-width:1220px; margin:auto; padding:18px 24px 44px; }
-  .topbar,.theme-toggle,.profile,.edition,.controls,.chips,.chip,section h2{
+  .topbar,.profile,.edition,.controls,.chips,.chip,section h2{
     display:flex; align-items:center;
   }
   .topbar{ justify-content:space-between; gap:8px; }
   .profile{ gap:9px; font:600 .85rem/1.6 var(--mono); text-decoration:none; }
   .profile:hover{ text-decoration:underline; }
-  .theme-toggle{ border:1px solid var(--line); border-radius:24px; padding:2px; background:var(--panel); }
-  .theme-toggle button{ background:none; color:var(--muted); border:0; border-radius:20px; font:600 .78rem/1 var(--ui); min-height:32px; padding:0 14px; }
-  .theme-toggle button[aria-pressed=true]{ background:var(--accent-bg); color:var(--accent-ink); }
   .hero{ display:grid; grid-template-columns:1fr 1.06fr; align-items:center; gap:2%; margin:12px 0 10px; }
   .hero img{ display:block; width:100%; border-radius:18px; }
   h1{ font:700 clamp(1.72rem,4.02vw,3.08rem)/1.18 var(--display); margin:0; }
@@ -157,7 +155,6 @@
     .hero{ grid-template-columns:1fr 1fr; }
     .count{ margin-left:0; }
     .profile{ font-size:.75rem; gap:6px; }
-    .theme-toggle button{ padding:0 9px; }
   }
   @media(max-width:680px){
     .hero{ display:flex; flex-direction:column; text-align:center; gap:10px; }
@@ -181,7 +178,6 @@
   }
   @media(max-width:380px){
     .wrap{ padding-inline:10px; }
-    .theme-toggle button{ padding:0 6px; font-size:.72rem; }
     .chip{ font-size:.81rem; padding-inline:6px; gap:4px; }
     .chip b{ padding:0 4px; }
     .profile{ font-size:.68rem; }
@@ -236,6 +232,43 @@
   }
   .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
   @media (prefers-reduced-motion:reduce){ .toast{ transition:none; } }
+
+:root { color-scheme: light dark; }
+:root[data-theme="light"] { color-scheme: light !important; }
+:root[data-theme="dark"] { color-scheme: dark !important; }
+
+/* Site controls: All sites, GitHub, theme. Same block on every btaira.github.io page. */
+.site-nav, .verbar { --text: var(--ink); --bg: var(--panel); }
+.site-nav { display: flex; align-items: center; gap: 1.25rem; color: var(--text); font-weight: 600; font-size: .92rem; }
+.site-nav a, .site-theme { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 40px; color: inherit; text-decoration: none; white-space: nowrap; }
+.site-nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.site-nav svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
+.site-theme { position: relative; padding-left: 1.25rem; border-left: 1px solid var(--line); }
+.site-theme select { appearance: none; border: 0; background: transparent; color: inherit; font: inherit; min-height: 40px; padding: 0 1.35rem 0 0; cursor: pointer; }
+.site-theme option { background: var(--bg); color: var(--text); }
+.site-theme svg:last-child { position: absolute; right: 0; width: 14px; pointer-events: none; }
+@media (max-width: 760px) { /* icons only */
+  .site-nav { gap: 0; }
+  .site-nav a span, .site-theme svg:last-child { display: none; }
+  .site-nav a, .site-theme { width: 40px; padding: 0; border: 0; }
+  .site-nav svg { width: 21px; height: 21px; }
+  .site-theme select { position: absolute; inset: 0; width: 100%; padding: 0; font-size: 16px; opacity: 0; }
+  .site-theme:focus-within { outline: 2px solid currentColor; border-radius: 8px; }
+}
+
+/* Version box: version, snapshot, weak spots, next refresh. */
+.verbar {
+  display: flex; flex-wrap: wrap; gap: 2px; min-height: 2.6rem; overflow: hidden;
+  border: 2px solid var(--line); border-radius: 12px; background: var(--line); font-size: .88rem;
+}
+.verbar > span { padding: .45rem .9rem; background: var(--bg); }
+.verbar .vb-ver { background: var(--vb-tag, #E1D6FA); color: #101B45; font-weight: 700; letter-spacing: .03em; }
+.verbar .vb-date { font-weight: 700; }
+.verbar .vb-stale { background: var(--vb-warn, #FFE3A0); color: #101B45; font-weight: 600; }
+.verbar .vb-fresh { flex: 1 1 200px; color: var(--muted); }
+@media (max-width: 1000px) { .verbar > span { flex: 1 1 auto; } }
+.site-nav { font-family: var(--ui); } .site-nav [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.verbar { font-family: var(--ui); margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -246,12 +279,13 @@
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8v8m0-3c0-4 12 1 12-6"/><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/></svg>
         github.com/btaira
       </a>
-      <div class="theme-toggle" role="group" aria-label="Color theme">
-        <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
-        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
-        <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+      <div class="site-nav" role="group" aria-label="Site">
+        <a href="https://btaira.github.io/ai-github-pages/" title="All sites" aria-current="page" aria-label="All sites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>All sites</span></a>
+        <a href="https://github.com/btaira/ai-github-pages" title="GitHub repository" aria-label="GitHub repository"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 22v-3.6c0-.9.1-1.4.6-1.9-3.7-.5-7.2-1.6-7.2-7A5.5 5.5 0 0 1 4 5.6 5.2 5.2 0 0 1 4.1 2S5.6 1.6 8 3.4a14 14 0 0 1 8 0C18.4 1.6 19.9 2 19.9 2a5.2 5.2 0 0 1 .1 3.6 5.5 5.5 0 0 1 1.6 3.9c0 5.4-3.5 6.5-7.2 7 .5.5.6 1.1.6 2V22M9 19.5c-4.8 1.7-4.6-2.7-7-2.7"/></svg><span>GitHub</span></a>
+        <label class="site-theme" title="Color theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="theme-icon" d=""/></svg><select id="theme" aria-label="Color theme"><option value="light">Light</option><option value="dark">Dark</option><option value="auto" selected>Auto</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>
       </div>
     </div>
+    <div class="verbar" id="verbar" role="group" aria-label="Version and data dates"><span class="vb-ver">v1.0</span><span class="vb-date">Site status checked December 26, 2026</span><span class="vb-fresh">Next refresh: daily site check</span></div>
     <div class="hero">
       <div>
         <h1>Brent’s Project <span class="mark">Library<svg aria-hidden="true" viewBox="0 0 30 36" fill="none" stroke="#e9ad12" stroke-width="3" stroke-linecap="round"><path d="M4 18l12-15M10 24l17-5M11 30l13 4"/></svg></span></h1>
@@ -290,7 +324,7 @@
 
   <footer>
     <p class="quote">Hover or long-press a screenshot to preview it. Tap to explore.</p>
-    <p><a href="https://github.com/btaira/ai-github-pages" target="_blank" rel="noopener">Library source on GitHub</a> · Site status checked December 26, 2026 · Screenshots from December 23–26, 2026</p>
+    <p><a href="https://github.com/btaira/ai-github-pages" target="_blank" rel="noopener">Library source on GitHub</a> · <span id="ver">v1.0</span> · <a href="https://github.com/btaira/ai-github-pages/commits/main/" target="_blank" rel="noopener">Version history</a> · Site status checked December 26, 2026 · Screenshots from December 23–26, 2026</p>
     <div class="legend" aria-label="Time since last commit">
       <span>Last commit</span>
       <span><i class="dot" style="background:var(--fresh)"></i>Up to 14 days ago</span>
@@ -577,23 +611,6 @@ main.addEventListener("click", function(e){
   }
 });
 
-/* Theme toggle: Auto follows the system setting; Light/Dark force a theme for this visit.
-   A ?theme=light|dark address starts forced (applied pre-paint in <head>). */
-(function(){
-  var buttons = document.querySelectorAll("[data-theme-choice]");
-  function setTheme(choice){
-    if (choice === "auto") document.documentElement.removeAttribute("data-theme");
-    else document.documentElement.setAttribute("data-theme", choice);
-    buttons.forEach(function(b){
-      b.setAttribute("aria-pressed", b.dataset.themeChoice === choice ? "true" : "false");
-    });
-  }
-  buttons.forEach(function(b){
-    b.addEventListener("click", function(){ setTheme(b.dataset.themeChoice); });
-  });
-  setTheme(document.documentElement.getAttribute("data-theme") || "auto");
-})();
-
 /* Measure the fixed link, never the transformed image. Fit the entire
    screenshot inside the viewport even at the edges or after rotation. */
 function fitPreview(shot){
@@ -715,6 +732,31 @@ main.addEventListener("contextmenu", function(e){
 });
 
 render();
+</script>
+<script>
+{
+/* Theme chooser */
+const ICON = {
+  light: 'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6L20 4',
+  dark: 'M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5z',
+  auto: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 2v20'
+};
+const root = document.documentElement, pick = document.getElementById('theme');
+let theme = 'auto';
+try { theme = new URLSearchParams(location.search).get('theme') || localStorage.getItem('bt-theme') || 'auto'; } catch {}
+if (!ICON[theme]) theme = 'auto';
+const show = () => { pick.value = theme; document.getElementById('theme-icon').setAttribute('d', ICON[theme]); };
+const pin = () => { if (theme !== 'auto' && root.dataset.theme !== theme) root.dataset.theme = theme; };
+pick.addEventListener('change', () => {
+  theme = pick.value;
+  if (theme === 'auto') delete root.dataset.theme;
+  pin(); show();
+  try { localStorage.setItem('bt-theme', theme); } catch {}
+});
+/* Claude's artifact viewer also sets data-theme; a pinned choice wins over it. */
+new MutationObserver(pin).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+pin(); show();
+}
 </script>
 </body>
 </html>
