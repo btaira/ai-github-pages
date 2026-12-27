@@ -13,6 +13,8 @@ A searchable collection of GitHub Pages projects. Select a category, sort by rec
 
 ## Changes
 
+- 2026-12-27 — v1.1: rebased the daily refresh on the illustrated Project Library (ChatGPT) + shared header (Claude) main; added AI Leaderboard Roundup as the sole NEW card. Inventory reached 21 sites (14 AI, 3 Work / Compliance and 4 Personal / Tools), all 21 live. Refreshed every card screenshot post-shared-header (Dec 27 captures).
+
 - 2026-12-26 — Added the illustrated library header, category filters with counts, compact mobile search, viewport-aware previews and a new directory screenshot.
 - 2026-12-26 — Added A Sonnet for Another Machine. The inventory reached 20 sites (13 AI, 3 Work / Compliance and 4 Personal / Tools). The inventory check recorded all 20 live. Updated Accelerator Atlas, NotebookLM and directory screenshots.
 
