@@ -13,6 +13,7 @@ A searchable collection of GitHub Pages projects. Select a category, sort by rec
 
 ## Changes
 
+- 2026-12-28 — v1.3: daily refresh; all 21 sites live, no new sites. Refreshed Yahoo Scout Daily screenshot (Dec 28 board) and directory self-screenshot, AI Academy updated date to Dec 27, removed stale NEW badge from AI Leaderboard Roundup.
 - 2026-12-27 — v1.2: retook all 21 card screenshots in the Light theme (shared `bt-theme` key set to light) after the Dec 27 readability fixes went live on 8 sites.
 - 2026-12-27 — v1.1: rebased the daily refresh on the illustrated Project Library (ChatGPT) + shared header (Claude) main; added AI Leaderboard Roundup as the sole NEW card. Inventory reached 21 sites (14 AI, 3 Work / Compliance and 4 Personal / Tools), all 21 live. Refreshed every card screenshot post-shared-header (Dec 27 captures).
 
