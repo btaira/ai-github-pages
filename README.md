@@ -13,6 +13,7 @@ A searchable collection of GitHub Pages projects. Select a category, sort by rec
 
 ## Changes
 
+- 2026-12-29 — v1.5: Brent-requested rerun refresh; added 8 Wishes of the AI Agents (ai-model-wishes) as the 23rd site (16 AI / 3 Work / Compliance / 4 Personal / Tools), sole NEW badge, all 23 live. Refreshed Five Agents, Banned Dreams (v1.5 banned-canonical forms) and directory self-screenshots.
 - 2026-12-29 — v1.4: daily refresh; added Five Agents, Banned Dreams (ai-banned-dreams) as the 22nd site (15 AI / 3 Work / Compliance / 4 Personal / Tools), sole NEW badge, all 22 live. Refreshed Yahoo Scout Daily (Dec 29 board), AI Leaderboard Roundup (Dec 28 header fix) and directory self-screenshots.
 - 2026-12-28 — v1.3: daily refresh; all 21 sites live, no new sites. Refreshed Yahoo Scout Daily screenshot (Dec 28 board) and directory self-screenshot, AI Academy updated date to Dec 27, removed stale NEW badge from AI Leaderboard Roundup.
 - 2026-12-27 — v1.2: retook all 21 card screenshots in the Light theme (shared `bt-theme` key set to light) after the Dec 27 readability fixes went live on 8 sites.
