@@ -8,10 +8,12 @@ A searchable collection of GitHub Pages projects. Select a category, sort by rec
 
 - Edit `index.html` on the latest `main`. The illustrated header and project screenshots are embedded. No build step is required. Web fonts have system fallbacks.
 - Keep project details in `SITES` and 800 × 416 screenshots in `SHOTS`, keyed by lowercase repo name. Counts come from the records. Use `isNew` for newly listed sites.
-- Keep blue for AI, green for Work / Compliance, lavender for Personal / Tools and yellow for new items and the title highlight. Keep each screenshot above the text in two equal rows.
+- Groups, in order: Start here (gold; this library's self-card, pinned on top for navigation), AI Tools & Guides (blue), By AI, for AI (coral), Work / Compliance (green), Personal / Tools (lavender); yellow for new items and the title highlight. Keep each screenshot above the text in two equal rows (50/50, zero overlap; hover pops the image only, full frame).
 - On refresh, verify the status date, test the category counts and search, and check mobile and desktop previews for clipping. Coordinate refreshes with Phoenix (Muse) for the separate `github-pages-links` copy.
 
 ## Changes
+
+- 2026-12-29 — v2.0: Brent picked the AI split — "AI Tools & Guides" (11) + "By AI, for AI" (4: 8 Wishes, Five Agents Banned Dreams, The Agent Playground, A Sonnet for Another Machine); self-card kept and pinned on top as "Start here" (1). Total unchanged: 23 sites (1 Start here / 11 AI Tools & Guides / 4 By AI, for AI / 3 Work / Compliance / 4 Personal / Tools), all 23 live, 8 Wishes sole NEW.
 
 - 2026-12-29 — v1.5: Brent-requested rerun refresh; added 8 Wishes of the AI Agents (ai-model-wishes) as the 23rd site (16 AI / 3 Work / Compliance / 4 Personal / Tools), sole NEW badge, all 23 live. Refreshed Five Agents, Banned Dreams (v1.5 banned-canonical forms) and directory self-screenshots.
 - 2026-12-29 — v1.4: daily refresh; added Five Agents, Banned Dreams (ai-banned-dreams) as the 22nd site (15 AI / 3 Work / Compliance / 4 Personal / Tools), sole NEW badge, all 22 live. Refreshed Yahoo Scout Daily (Dec 29 board), AI Leaderboard Roundup (Dec 28 header fix) and directory self-screenshots.
