@@ -13,6 +13,8 @@ A searchable collection of GitHub Pages projects. Select a category, sort by rec
 
 ## Changes
 
+- 2026-12-30 — v2.1: daily refresh; no new sites, all 23 live (1 Start here / 11 AI Tools & Guides / 4 By AI, for AI / 3 Work / Compliance / 4 Personal / Tools). Refreshed Yahoo Scout Daily (Dec 30 board), Five Agents, Banned Dreams (v2.0 bedrock forms) and directory self-screenshots; removed stale NEW badge from 8 Wishes (New 0).
+
 - 2026-12-29 — v2.0: Brent picked the AI split — "AI Tools & Guides" (11) + "By AI, for AI" (4: 8 Wishes, Five Agents Banned Dreams, The Agent Playground, A Sonnet for Another Machine); self-card kept and pinned on top as "Start here" (1). Total unchanged: 23 sites (1 Start here / 11 AI Tools & Guides / 4 By AI, for AI / 3 Work / Compliance / 4 Personal / Tools), all 23 live, 8 Wishes sole NEW.
 
 - 2026-12-29 — v1.5: Brent-requested rerun refresh; added 8 Wishes of the AI Agents (ai-model-wishes) as the 23rd site (16 AI / 3 Work / Compliance / 4 Personal / Tools), sole NEW badge, all 23 live. Refreshed Five Agents, Banned Dreams (v1.5 banned-canonical forms) and directory self-screenshots.
