@@ -13,6 +13,8 @@ A searchable collection of GitHub Pages projects. Select a category, sort by rec
 
 ## Changes
 
+- 2027-01-01 — v2.5: daily refresh on the v2.4 base (21 sites: 1 Start here / 10 AI Tools & Guides / 4 By AI, for AI / 2 Work / Compliance / 4 Personal / Tools, New 0), all 21 live. Refreshed Accelerator Atlas (v1.6.3), Model Guide (v3.2), AI Capex Scoreboard (Dec 31 compare round), NotebookLM Library (v1.1) and directory self-screenshots.
+
 - 2026-12-31 — v2.4: removed Compliance Atlas, whose repo is now private and whose link returned 404. Renamed AI Model Evidence Guide to Model Guide, with a new description and screenshot. 21 sites (1 Start here / 10 AI Tools & Guides / 4 By AI, for AI / 2 Work / Compliance / 4 Personal / Tools).
 
 - 2026-12-31 — v2.3: removed AI Model Intelligence & Cost Index. Its repo is retired and its content is in the Model guide (`ai-models-guide`). 22 sites (1 Start here / 10 AI Tools & Guides / 4 By AI, for AI / 3 Work / Compliance / 4 Personal / Tools).
