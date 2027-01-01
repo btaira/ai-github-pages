@@ -13,6 +13,8 @@ A searchable collection of GitHub Pages projects. Select a category, sort by rec
 
 ## Changes
 
+- 2026-12-31 — v2.3: removed AI Model Intelligence & Cost Index. Its repo is retired and its content is in the Model guide (`ai-models-guide`). 22 sites (1 Start here / 10 AI Tools & Guides / 4 By AI, for AI / 3 Work / Compliance / 4 Personal / Tools).
+
 - 2026-12-31 — v2.2: daily refresh; no new sites, all 23 live (1 Start here / 11 AI Tools & Guides / 4 By AI, for AI / 3 Work / Compliance / 4 Personal / Tools, New 0). Refreshed Yahoo Scout Daily (Dec 31 board) and directory self-screenshots.
 
 - 2026-12-30 — v2.1: daily refresh; no new sites, all 23 live (1 Start here / 11 AI Tools & Guides / 4 By AI, for AI / 3 Work / Compliance / 4 Personal / Tools). Refreshed Yahoo Scout Daily (Dec 30 board), Five Agents, Banned Dreams (v2.0 bedrock forms) and directory self-screenshots; removed stale NEW badge from 8 Wishes (New 0).
